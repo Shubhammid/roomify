@@ -2,6 +2,7 @@ import type { Route } from "./+types/home";
 import Navbar from "../../components/Navbar";
 import { ArrowRight, ArrowUpRight, Clock, Layers } from "lucide-react";
 import Button from "components/ui/Button";
+import Upload from "components/Upload";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -54,7 +55,9 @@ export default function Home() {
               <p>Supports JPG, PNG, formats up to 10MB</p>
             </div>
 
-            <p>Upload Images</p>
+            <Upload onComplete={(base64Data) => {
+                console.log("Upload complete:" , base64Data)
+            }} />
           </div>
         </div>
       </section>
